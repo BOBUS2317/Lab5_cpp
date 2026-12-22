@@ -1,197 +1,148 @@
-"""Regenerate the report using python-docx and saved, genuine CI screenshots."""
+"""Build Lab5 by patching a copy of the Lab4 report, preserving its formatting."""
+from argparse import ArgumentParser
+from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
 import json
-
-from docx import Document
-from docx.shared import Inches, Pt
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
+from lxml import etree as ET
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs"
-meta = json.loads((DOCS / "evidence/ci-summary.json").read_text())
-doc = Document()
-sec = doc.sections[0]
-sec.top_margin = sec.bottom_margin = Inches(1)
-sec.left_margin = sec.right_margin = Inches(1)
-for name in ("Normal", "Title", "Heading 1", "Heading 2", "Caption"):
-    style = doc.styles[name]
-    style.font.name = "Times New Roman"
-    fonts = style.element.get_or_add_rPr().get_or_add_rFonts()
-    for key in list(fonts.attrib):
-        if key.endswith("Theme"):
-            del fonts.attrib[key]
-    for script in ("ascii", "hAnsi", "eastAsia", "cs"):
-        fonts.set(qn("w:" + script), "Times New Roman")
-    style.font.color.rgb = None
-    style.font.size = Pt(12 if name == "Normal" else 15 if name == "Heading 1" else 12)
-    style.paragraph_format.space_after = Pt(6)
-doc.styles["Normal"].paragraph_format.line_spacing = 1.1
-doc.styles["Heading 1"].paragraph_format.space_before = Pt(12)
-for border in doc.styles["Title"].element.xpath("./w:pPr/w:pBdr/w:bottom"):
-    border.set(qn("w:val"), "nil")
-footer = sec.footer.paragraphs[0]
-footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-field = OxmlElement("w:fldSimple")
-field.set(qn("w:instr"), "PAGE")
-footer._p.append(field)
+parser = ArgumentParser(description=__doc__)
+parser.add_argument('--template', type=Path, default=ROOT.parent / 'Lab4_cpp/Отчёт_ЛБ4_Миков.docx')
+args = parser.parse_args()
+reference = args.template
+reference_hash = sha256(reference.read_bytes()).hexdigest()
+with ZipFile(reference) as archive:
+    parts = {name: archive.read(name) for name in archive.namelist()}
+W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+NS = {'w': W, 'r': R, 'wp': 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing',
+      'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
+      'pic': 'http://schemas.openxmlformats.org/drawingml/2006/picture'}
+def q(tag):
+    return '{' + W + '}' + tag
 
-def p(text, style=None):
-    return doc.add_paragraph(text, style)
-
-def h(text):
-    doc.add_heading(text, level=1)
-
-def picture(name, caption):
-    path = DOCS / "evidence" / name
-    para = p("")
-    para.paragraph_format.keep_with_next = True
-    para.add_run().add_picture(str(path), width=Inches(6.45))
-    cap = p(caption, "Caption")
-    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-
-for text in [
-    "МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ",
-    "федеральное государственное автономное образовательное учреждение высшего образования",
-    "НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ ТОМСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ",
-    "Инженерная школа информационных технологий и робототехники",
-    "Отделение информационных технологий",
-    "Направление информатика и вычислительная техника",
+document = ET.fromstring(parts['word/document.xml'])
+body = document.find(q('body'))
+paragraphs = body.findall(q('p'))
+templates = {i: deepcopy(paragraphs[i]) for i in [31, 32, 33, 40, 41, 57, 58, 71, 74, 75]}
+assert 'Приложение 1' in ''.join(templates[74].itertext())
+# Preserve every property on the title; change only the two text slots.
+for index, old, new in [
+    (13, '№4', '№5'),
+    (17, 'КОНТЕЙНЕРЫ И ИТЕРАТОРЫ. ИНТЕГРАЦИЯ BOOST', 'УПРАВЛЕНИЕ РЕСУРСАМИ И SMART POINTERS'),
 ]:
-    para = p(text)
-    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-para = p("Отчёт\nпо лабораторной работе №5\nпо дисциплине\n«Программирование на C++»")
-para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-para.paragraph_format.space_before = Pt(35)
-para.paragraph_format.space_after = Pt(20)
-para = p("УПРАВЛЕНИЕ РЕСУРСАМИ И SMART POINTERS")
-para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-para.runs[0].bold = True
-para.paragraph_format.space_after = Pt(36)
-p("Выполнил:\nСтудент группы 8В51Т ______________ К.Д. Миков")
-p("Проверил:\nАссистент ОИТ ИШИТР ______________ В.Д. Тарасенко")
-para = p("Томск 2026")
-para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-para.paragraph_format.space_before = Pt(28)
-doc.add_page_break()
+    nodes = paragraphs[index].findall('.//' + q('t'))
+    value = ''.join(n.text or '' for n in nodes)
+    assert old in value
+    nodes[0].text = value.replace(old, new)
+    for node in nodes[1:]:
+        node.text = ''
+section = body.find(q('sectPr'))
+for child in list(body)[31:]:
+    body.remove(child)
 
-h("Цель работы")
-p("Получить практические навыки управления ресурсами в C++ на основе идиомы RAII. "
-  "Реализовать собственные аналоги std::unique_ptr и std::shared_ptr, обеспечивающие "
-  "автоматическое управление временем жизни динамически выделенных объектов.")
-h("Задание")
-for text in [
-    "Разработать UniquePtr<T, Deleter>: хранение сырого указателя, пустой конструктор, конструктор от указателя, деструктор, запрет копирования, перемещающие конструктор и присваивание. Реализовать get, release, reset, swap, операторы *, -> и bool, поддержку пользовательского удалителя.",
-    "Разработать SharedPtr<T> и отдельный ControlBlock с числом владельцев, указателем на объект и механизмом удаления. Реализовать конструкторы, деструктор, копирование и перемещение, get, use_count, reset, swap, операторы *, -> и bool. Удалять объект только после отказа последнего владельца.",
-    "Написать тесты пустых состояний, владения, доступа, копирования, перемещения, счётчика владельцев, самоприсваивания, освобождения ресурсов, пользовательского удалителя и обработки исключений. Проверить запрет копирования UniquePtr на этапе компиляции.",
-    "Собрать и протестировать проект в GitHub Actions для двух ОС и опубликовать собранную программу отдельным релизом.",
-]:
-    p(text, "List Number")
-h("Ход работы")
-doc.add_heading("1. Структура проекта и RAII", level=2)
-p("Создан CMake-проект на C++20. Шаблонные классы находятся в заголовках include/unique_ptr.hpp "
-  "и include/shared_ptr.hpp. Демонстрация находится в src/main.cpp, проверки - в tests/. "
-  "Создание владельца связывает время жизни ресурса со временем жизни объекта-указателя. "
-  "Деструкторы освобождают ресурсы и при обычном выходе из области видимости, и при раскрутке стека из-за исключения.")
-doc.add_heading("2. Единоличное владение", level=2)
-p("UniquePtr хранит T* и удалитель по значению. Конструктор копирования и копирующее присваивание "
-  "объявлены = delete. Перемещающий конструктор переносит удалитель, затем получает указатель "
-  "через release(). Исходный владелец становится пустым. При перемещающем присваивании сначала "
-  "удаляется старый ресурс старым удалителем; после этого переносятся новый удалитель и указатель. "
-  "Проверка this != &other сохраняет корректность самоперемещения.")
-p("get() возвращает адрес без передачи владения. release() обнуляет внутренний указатель и "
-  "возвращает ресурс вызывающему коду: далее его нужно удалить или передать новому владельцу. "
-  "reset() заменяет ресурс и удаляет предыдущий. swap() обменивает и указатели, и удалители. "
-  "Операторы * и -> предоставляют доступ к объекту, explicit operator bool проверяет наличие ресурса.")
-p("Пользовательский удалитель позволяет закрывать FILE* через fclose или выполнять дополнительные "
-  "действия перед delete. Проверены удалители с состоянием, удалитель без копирования и указатель "
-  "на функцию. Перемещение и обмен удалителя должны быть noexcept; его вызов не должен выбрасывать исключения.")
-doc.add_heading("3. Совместное владение", level=2)
-p("SharedPtr хранит адрес объекта и адрес ControlBlock. В блоке находятся owners, object и "
-  "указатель на функцию deleter. Первый владелец устанавливает owners = 1. Копирование увеличивает "
-  "счётчик; перемещение переносит оба адреса, не увеличивая его. Деструктор уменьшает owners. "
-  "При достижении нуля удаляется управляющий блок, деструктор которого освобождает объект.")
-p("Копирующее присваивание построено по схеме copy-and-swap. Временная копия увеличивает число "
-  "владельцев источника, обмен передаёт новое владение получателю, а уничтожение временного "
-  "объекта освобождает предыдущее владение. Это корректно и при самоприсваивании. reset() "
-  "обменивает состояние с пустым объектом. Пустое состояние имеет get() == nullptr и use_count() == 0.")
-p("Если выделение ControlBlock выбрасывает исключение, конструктор SharedPtr удаляет переданный "
-  "объект и повторно выбрасывает исключение. Это необходимо, потому что деструктор ещё не "
-  "сконструированного SharedPtr не вызывается.")
-doc.add_heading("4. Юнит-тестирование", level=2)
-p("Реализовано 26 сценариев smart_ptr_tests и отдельный allocation_failure_test. CTest регистрирует "
-  "две тестовые программы. CHECK выбрасывает исключение при нарушении условия, поэтому проверки "
-  "сохраняются в Release. Счётчики уничтоженных объектов проверяют однократное освобождение ресурсов.")
-table = doc.add_table(rows=1, cols=2)
-table.style = "Table Grid"
-table.rows[0].cells[0].text = "Группа проверок"
-table.rows[0].cells[1].text = "Проверяемый результат"
-header = OxmlElement("w:tblHeader")
-table.rows[0]._tr.get_or_add_trPr().append(header)
-for cell in table.rows[0].cells:
-    cell.paragraphs[0].runs[0].bold = True
-for a, b in [
-    ("Пустые указатели и доступ", "get, *, ->, bool; нулевой use_count у пустого SharedPtr"),
-    ("UniquePtr", "Перемещение, обнуление источника, release, reset, swap, уничтожение старого ресурса"),
-    ("Пользовательские удалители", "Состояние переносится и обменивается вместе с ресурсом; FILE* закрывается"),
-    ("SharedPtr", "Копирование увеличивает счётчик, перемещение сохраняет число владельцев; последний владелец удаляет ресурс"),
-    ("Присваивание", "Замена ресурса, пустой источник, общий управляющий блок, копирующее и перемещающее самоприсваивание"),
-    ("Исключения", "Освобождение при раскрутке стека; сохранение ресурса оставшимся владельцем; отказ выделения ControlBlock"),
-    ("Компиляция", "static_assert запрещает копирование UniquePtr и проверяет свойства перемещения"),
-]:
-    cells = table.add_row().cells
-    cells[0].text, cells[1].text = a, b
-p("Для инъекции отказа в отдельной тестовой программе заменён operator new и отключена оптимизация "
-  "этого теста: стандарт разрешает устранять вызовы заменяемого аллокатора. Основная программа "
-  "и 26 сценариев собираются в Release. Проверка FILE* использует fopen_s на MSVC и fopen на остальных платформах.")
-doc.add_heading("5. Демонстрация и локальная проверка", level=2)
-p("Программа показывает перемещение UniquePtr, замену ресурса через reset, копирование и "
-  "перемещение SharedPtr, уменьшение счётчика с двух владельцев до одного и вызов пользовательского "
-  "удалителя при исключении. В выводе для каждого Resource видны создание и однократное уничтожение.")
-for line in (DOCS / "evidence/demo.log").read_text().splitlines():
-    para = p(line)
-    para.paragraph_format.space_after = Pt(0)
-    para.paragraph_format.line_spacing = 1
-    para.runs[0].font.name = "Courier New"
-    para.runs[0].font.size = Pt(9)
-p("Локально выполнены CMake-сборка Release, CTest и упаковка ZIP. Дополнительно выполнена "
-  "Debug-сборка Clang с AddressSanitizer, UndefinedBehaviorSanitizer и проверкой утечек: обе "
-  "тестовые программы завершились успешно. Логи сохранены в docs/evidence/.")
-doc.add_heading("6. GitHub Actions и релиз", level=2)
-p("Workflow .github/workflows/ci.yml выполняет сборку, CTest, демонстрацию и CPack для "
-  "ubuntu-latest и windows-latest. Отдельная задача Linux ASan and UBSan проверяет память. "
-  "Пакеты и журналы тестов сохраняются в артефактах. При теге v* задача публикации ждёт "
-  "успеха всех проверок и создаёт GitHub Release с двумя ZIP-пакетами.")
-p("Проверенный запуск CI: " + meta["url"])
-p("Результат: " + meta["conclusion"] + ". Сборки Linux и Windows и задача санитайзеров завершены успешно.")
-picture("ci-success.jpg", "Рисунок 1 - Успешные сборки и тесты Linux и Windows, проверка ASan/UBSan")
-p("Релиз v1.0.0: https://github.com/BOBUS2317/Lab5_cpp/releases/tag/v1.0.0")
-picture("release.jpg", "Рисунок 2 - Опубликованный релиз с ZIP-пакетами для Linux и Windows")
-h("Вывод")
-p("Реализованы UniquePtr<T, Deleter> и SharedPtr<T> с автоматическим управлением временем жизни "
-  "одиночных объектов. Проверены передача единоличного владения, совместное владение на основе "
-  "счётчика ссылок, пользовательские удалители и освобождение ресурсов при исключениях. "
-  "Сборка и тестирование выполнены для Linux и Windows; собранные программы опубликованы релизом.")
-p("Реализация представляет учебное подмножество стандартных указателей. Не предусмотрены "
-  "атомарный счётчик, WeakPtr, разрыв циклического владения и специализации массивов. "
-  "Нельзя независимо передавать один сырой указатель двум владельцам или разыменовывать "
-  "пустой указатель. reset(get()) у UniquePtr специально реализован как безопасная пустая операция.")
-h("Приложение. Исходный код")
-p("Ниже приведены реализации, демонстрация, тесты, конфигурация сборки и workflow. "
-  "Репозиторий: https://github.com/BOBUS2317/Lab5_cpp")
-for filename in ["include/unique_ptr.hpp", "include/shared_ptr.hpp", "src/main.cpp", "tests/smart_ptr_tests.cpp", "tests/allocation_failure_test.cpp", "CMakeLists.txt", ".github/workflows/ci.yml"]:
-    doc.add_heading(filename, level=2)
-    for line in (ROOT / filename).read_text().splitlines():
-        para = p(line or " ")
-        para.paragraph_format.space_after = Pt(0)
-        para.paragraph_format.line_spacing = 1
-        para.paragraph_format.widow_control = False
-        run = para.runs[0]
-        run.font.name = "Courier New"
-        run.font.size = Pt(8)
+def paragraph(text, source=41):
+    """Clone both paragraph and run formatting from an observed source pattern."""
+    original = templates[source]
+    item = deepcopy(original)
+    run = deepcopy(original.find(q('r')))
+    for child in list(item):
+        if child.tag != q('pPr'):
+            item.remove(child)
+    for child in list(run):
+        if child.tag != q('rPr'):
+            run.remove(child)
+    node = ET.SubElement(run, q('t'))
+    node.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+    node.text = text
+    item.append(run)
+    body.append(item)
+    return item
 
-doc.core_properties.title = "Лабораторная работа №5. Управление ресурсами и Smart Pointers"
-doc.core_properties.author = "К.Д. Миков"
-doc.save(DOCS / "Отчёт_ЛБ5_Миков.docx")
-print(DOCS / "Отчёт_ЛБ5_Миков.docx")
+relations = ET.fromstring(parts['word/_rels/document.xml.rels'])
+PR = 'http://schemas.openxmlformats.org/package/2006/relationships'
+def picture(filename, caption, index):
+    item = deepcopy(templates[57])
+    image_path = ROOT / 'docs/evidence' / filename
+    width = int(item.find('.//wp:extent', NS).get('cx'))
+    with Image.open(image_path) as image:
+        height = round(width * image.height / image.width)
+    for node in item.findall('.//wp:extent', NS) + item.findall('.//a:xfrm/a:ext', NS):
+        node.set('cx', str(width))
+        node.set('cy', str(height))
+    rid = 'rIdLab5Image' + str(index)
+    item.find('.//a:blip', NS).set('{' + R + '}embed', rid)
+    item.find('.//wp:docPr', NS).set('id', str(100 + index))
+    item.find('.//wp:docPr', NS).set('name', filename)
+    item.find('.//pic:cNvPr', NS).set('name', filename)
+    ET.SubElement(relations, '{' + PR + '}Relationship', Id=rid,
+                  Type=R + '/image', Target='media/lab5-' + filename)
+    parts['word/media/lab5-' + filename] = image_path.read_bytes()
+    body.append(item)
+    paragraph(caption, 58)
+
+content = json.loads((ROOT / 'docs/report-content.json').read_text())
+paragraph('Цель работы', 31)
+paragraph(content['purpose'], 32)
+paragraph('Задание', 33)
+for i, text in enumerate(content['tasks'], 1):
+    paragraph(f'{i}. {text}')
+paragraph('Ход работы', 40)
+for text in content['progress']:
+    paragraph(text)
+picture('ci-success.jpg', 'Рисунок 1 - Сборка и тестирование в GitHub Actions', 1)
+paragraph('После успешной сборки и тестирования для тега v1.0.0 опубликован релиз с архивами '
+          'lab5-1.0.0-Linux-x86_64.zip и lab5-1.0.0-Windows-AMD64.zip. Каждый архив содержит '
+          'демонстрационную программу, заголовки указателей и README. Результат представлен на рисунке 2.')
+picture('release.jpg', 'Рисунок 2 - Релиз проекта для Linux и Windows', 2)
+paragraph('Выводы', 71)
+for text in content['conclusion']:
+    paragraph(text)
+paragraph('Приложение 1 - Код программы', 74)
+sources = ['include/unique_ptr.hpp', 'include/shared_ptr.hpp', 'src/main.cpp',
+           'tests/smart_ptr_tests.cpp', 'tests/allocation_failure_test.cpp',
+           'CMakeLists.txt', '.github/workflows/ci.yml']
+for index, filename in enumerate(sources, 1):
+    for line_index, line in enumerate((ROOT / filename).read_text().splitlines()):
+        item = paragraph(line, 75)
+        if index > 1 and line_index == 0:
+            item.find(q('pPr')).insert(1, ET.Element(q('pageBreakBefore')))
+    paragraph(f'Листинг {index} - {filename}', 58)
+body.append(section)
+
+def xml(element):
+    return ET.tostring(element, xml_declaration=True, encoding='UTF-8', standalone=True)
+parts['word/document.xml'] = xml(document)
+parts['word/_rels/document.xml.rels'] = xml(relations)
+types = ET.fromstring(parts['[Content_Types].xml'])
+if not any(n.get('Extension') == 'jpg' for n in types):
+    CT = 'http://schemas.openxmlformats.org/package/2006/content-types'
+    ET.SubElement(types, '{' + CT + '}Default', Extension='jpg', ContentType='image/jpeg')
+parts['[Content_Types].xml'] = xml(types)
+settings = ET.fromstring(parts['word/settings.xml'])
+update = settings.find(q('updateFields'))
+if update is None:
+    update = ET.SubElement(settings, q('updateFields'))
+update.set(q('val'), 'true')
+parts['word/settings.xml'] = xml(settings)
+core = ET.fromstring(parts['docProps/core.xml'])
+core.find('{http://purl.org/dc/elements/1.1/}title').text = 'Лабораторная работа № 5. Управление ресурсами и Smart Pointers'
+subject = core.find('{http://purl.org/dc/elements/1.1/}subject')
+if subject is not None:
+    subject.text = 'Управление ресурсами и Smart Pointers'
+parts['docProps/core.xml'] = xml(core)
+output = ROOT / 'Отчёт_ЛБ5_Миков.docx'
+with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
+    for name, data in parts.items():
+        archive.writestr(name, data)
+editable = {'word/document.xml', 'word/_rels/document.xml.rels', '[Content_Types].xml',
+            'word/settings.xml', 'docProps/core.xml'}
+with ZipFile(reference) as original, ZipFile(output) as final:
+    for name in original.namelist():
+        if name not in editable:
+            assert original.read(name) == final.read(name), name
+assert sha256(reference.read_bytes()).hexdigest() == reference_hash
+print(output)
