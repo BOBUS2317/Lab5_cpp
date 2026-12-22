@@ -1,0 +1,996 @@
+Linux ASan and UBSan	Set up job	﻿2026-12-22T14:39:27.6854039Z Current runner version: '2.338.2'
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6877167Z ##[group]Runner Image Provisioner
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6878035Z Hosted Compute Agent
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6878547Z Version: 20261207.648
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6879194Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6879846Z Build Date: 2026-12-07T12:11:09Z
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6880484Z Worker ID: {6737e4f7-8d7a-493d-8a40-906b5a2261ef}
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6881213Z Region: southcentralus
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6881715Z Cloud: Azure
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6882257Z ##[endgroup]
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6883450Z ##[group]Operating System
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6884065Z Ubuntu
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6884612Z 26.04.1
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6885086Z LTS
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6885806Z ##[endgroup]
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6886308Z ##[group]Runner Image
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6886825Z Image: ubuntu-26.04
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6887461Z Version: 20261214.36.1
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6888389Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6889900Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6890709Z ##[endgroup]
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6891801Z ##[group]GITHUB_TOKEN Permissions
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6893721Z Contents: read
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6894296Z Metadata: read
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6894804Z ##[endgroup]
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6896858Z Secret source: Actions
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6897741Z Cache mode: write
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.6898428Z Prepare workflow directory
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.7192782Z Prepare all required actions
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:27.7252799Z Getting action download info
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:28.0567034Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Linux ASan and UBSan	Set up job	2026-12-22T14:39:28.2447775Z Complete job name: Linux ASan and UBSan
+Linux ASan and UBSan	Run actions/checkout@v6	﻿2026-12-22T14:39:28.3360613Z ##[group]Run actions/checkout@v6
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3361454Z with:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3361894Z   repository: BOBUS2317/Lab5_cpp
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3365954Z   token: ***
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3366393Z   ssh-strict: true
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3366821Z   ssh-user: git
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3367257Z   persist-credentials: true
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3367734Z   clean: true
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3368156Z   sparse-checkout-cone-mode: true
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3368648Z   fetch-depth: 1
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3369058Z   fetch-tags: false
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3369486Z   show-progress: true
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3369921Z   lfs: false
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3370331Z   submodules: false
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3370763Z   set-safe-directory: true
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3371241Z   allow-unsafe-pr-checkout: false
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.3372018Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4325581Z Syncing repository: BOBUS2317/Lab5_cpp
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4327641Z ##[group]Getting Git version info
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4328759Z Working directory is '/home/runner/work/Lab5_cpp/Lab5_cpp'
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4330000Z [command]/usr/bin/git version
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4330575Z git version 2.56.1
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4358703Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4364868Z Temporarily overriding HOME='/home/runner/work/_temp/988eecb3-d2e3-42d3-b1b7-f023c2d274e0' before making global git config changes
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4367171Z Adding repository directory to the temporary git global config as a safe directory
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4369912Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Lab5_cpp/Lab5_cpp
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4430193Z Deleting the contents of '/home/runner/work/Lab5_cpp/Lab5_cpp'
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4433058Z ##[group]Determining repository object format
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4435670Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4436604Z ##[group]Initializing the repository
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4441287Z [command]/usr/bin/git init /home/runner/work/Lab5_cpp/Lab5_cpp
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4540196Z hint: Using 'master' as the name for the initial branch. This default branch name
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4541484Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4542662Z hint: to use in all of your new repositories, which will suppress this warning,
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4543380Z hint: call:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4543782Z hint:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4544305Z hint: 	git config --global init.defaultBranch <name>
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4545087Z hint:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4546127Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4547579Z hint: 'development'. The just-created branch can be renamed via this command:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4548767Z hint:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4549412Z hint: 	git branch -m <name>
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4550118Z hint:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4551101Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4561716Z Initialized empty Git repository in /home/runner/work/Lab5_cpp/Lab5_cpp/.git/
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4573428Z [command]/usr/bin/git remote add origin https://github.com/BOBUS2317/Lab5_cpp
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4631164Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4632547Z ##[group]Disabling automatic garbage collection
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4634075Z [command]/usr/bin/git config --local gc.auto 0
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4673534Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4675061Z ##[group]Setting up auth
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4676101Z Removing SSH command configuration
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4678022Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.4713057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5160525Z Removing HTTP extra header
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5169198Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5202480Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5454022Z Removing includeIf entries pointing to credentials config files
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5459479Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5491247Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5743257Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5779323Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5812148Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5847168Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5878056Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5940421Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5941613Z ##[group]Fetching the repository
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.5948170Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/tags/v1.0.0:refs/tags/v1.0.0
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9525454Z From https://github.com/BOBUS2317/Lab5_cpp
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9526516Z  * [new tag]         v1.0.0     -> v1.0.0
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9535933Z [command]/usr/bin/git tag --list v1.0.0
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9562467Z v1.0.0
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9570008Z [command]/usr/bin/git rev-parse refs/tags/v1.0.0^{commit}
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9592398Z 92d02220e8091ebf1f2e9029553820a8716c1b7c
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9597639Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9598523Z ##[group]Determining the checkout info
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9599526Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9601688Z [command]/usr/bin/git sparse-checkout disable
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9652196Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9679815Z ##[group]Checking out the ref
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9682538Z [command]/usr/bin/git checkout --progress --force refs/tags/v1.0.0
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9741248Z Note: switching to 'refs/tags/v1.0.0'.
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9741957Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9742462Z You are in 'detached HEAD' state. You can look around, make experimental
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9743657Z changes and commit them, and you can discard any commits you make in this
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9744753Z state without impacting any branches by switching back to a branch.
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9745601Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9746049Z If you want to create a new branch to retain commits you create, you may
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9747084Z do so (now or later) by using -c with the switch command. Example:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9747949Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9748319Z   git switch -c <new-branch-name>
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9748912Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9749262Z Or undo this operation with:
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9749789Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9750079Z   git switch -
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9750481Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9751146Z Turn off this advice by setting config variable advice.detachedHead to false
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9752178Z 
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9753033Z HEAD is now at 92d0222 Make file resource test portable and preserve allocation fault injection
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9756181Z ##[endgroup]
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9792447Z [command]/usr/bin/git log -1 --format=%H
+Linux ASan and UBSan	Run actions/checkout@v6	2026-12-22T14:39:28.9815808Z 92d02220e8091ebf1f2e9029553820a8716c1b7c
+Linux ASan and UBSan	Configure	﻿2026-12-22T14:39:29.0028862Z ##[group]Run cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DLAB5_SANITIZERS=ON
+Linux ASan and UBSan	Configure	2026-12-22T14:39:29.0030076Z ^[[36;1mcmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DLAB5_SANITIZERS=ON^[[0m
+Linux ASan and UBSan	Configure	2026-12-22T14:39:29.0069491Z shell: /usr/bin/bash -e {0}
+Linux ASan and UBSan	Configure	2026-12-22T14:39:29.0070045Z ##[endgroup]
+Linux ASan and UBSan	Configure	2026-12-22T14:39:29.8048626Z -- The CXX compiler identification is GNU 15.2.0
+Linux ASan and UBSan	Configure	2026-12-22T14:39:29.8640160Z -- Detecting CXX compiler ABI info
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.0059564Z -- Detecting CXX compiler ABI info - done
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.0208377Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.0214552Z -- Detecting CXX compile features
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.0252026Z -- Detecting CXX compile features - done
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.1086761Z -- Configuring done (0.7s)
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.1321731Z -- Generating done (0.0s)
+Linux ASan and UBSan	Configure	2026-12-22T14:39:30.1324375Z -- Build files have been written to: /home/runner/work/Lab5_cpp/Lab5_cpp/build
+Linux ASan and UBSan	Build	﻿2026-12-22T14:39:30.1476618Z ##[group]Run cmake --build build --parallel
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.1477911Z ^[[36;1mcmake --build build --parallel^[[0m
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.1517825Z shell: /usr/bin/bash -e {0}
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.1518846Z ##[endgroup]
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.1747839Z [ 16%] Building CXX object CMakeFiles/lab5_demo.dir/src/main.cpp.o
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.1756519Z [ 33%] Building CXX object CMakeFiles/smart_ptr_tests.dir/tests/smart_ptr_tests.cpp.o
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.1760005Z [ 50%] Building CXX object CMakeFiles/allocation_failure_test.dir/tests/allocation_failure_test.cpp.o
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.6336645Z [ 66%] Linking CXX executable allocation_failure_test
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.6638847Z [ 83%] Linking CXX executable lab5_demo
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.7116965Z [ 83%] Built target allocation_failure_test
+Linux ASan and UBSan	Build	2026-12-22T14:39:30.7213271Z [ 83%] Built target lab5_demo
+Linux ASan and UBSan	Build	2026-12-22T14:39:31.3680889Z [100%] Linking CXX executable smart_ptr_tests
+Linux ASan and UBSan	Build	2026-12-22T14:39:31.4324075Z [100%] Built target smart_ptr_tests
+Linux ASan and UBSan	Test	﻿2026-12-22T14:39:31.4430838Z ##[group]Run ctest --test-dir build --output-on-failure --verbose
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.4431515Z ^[[36;1mctest --test-dir build --output-on-failure --verbose^[[0m
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.4467775Z shell: /usr/bin/bash -e {0}
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.4468266Z env:
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.4468494Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.4468818Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.4469103Z ##[endgroup]
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.7756353Z UpdateCTestConfiguration  from :/home/runner/work/Lab5_cpp/Lab5_cpp/build/DartConfiguration.tcl
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.7757027Z Parse Config file:/home/runner/work/Lab5_cpp/Lab5_cpp/build/DartConfiguration.tcl
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.8729058Z Test project /home/runner/work/Lab5_cpp/Lab5_cpp/build
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.8730833Z Constructing a list of tests
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.8863334Z Done constructing a list of tests
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.8863723Z Updating test list for fixtures
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.8864060Z Added 0 tests to meet fixture requirements
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9009544Z Checking test dependency graph...
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9009961Z Checking test dependency graph end
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9148297Z test 1
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9149625Z     Start 1: smart_ptr_tests
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9150092Z 
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9150348Z 1: Test command: /home/runner/work/Lab5_cpp/Lab5_cpp/build/smart_ptr_tests
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9150777Z 1: Working Directory: /home/runner/work/Lab5_cpp/Lab5_cpp/build
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9151097Z 1: Test timeout computed to be: 1500
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9340299Z 1: [PASS] unique_empty
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9340733Z 1: [PASS] unique_access
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9341105Z 1: [PASS] unique_move_construct
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9341472Z 1: [PASS] unique_move_assign
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9341828Z 1: [PASS] unique_move_empty_and_self
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9342241Z 1: [PASS] unique_release
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9342574Z 1: [PASS] unique_reset
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9342919Z 1: [PASS] unique_swap
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9343227Z 1: [PASS] unique_custom_delete
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9343516Z 1: [PASS] unique_deleter_move
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9343773Z 1: [PASS] unique_deleter_swap
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9344041Z 1: [PASS] unique_function_delete
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9344332Z 1: [PASS] unique_file_delete
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9344571Z 1: [PASS] unique_exception
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9344797Z 1: [PASS] shared_empty
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9345010Z 1: [PASS] shared_access
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9345444Z 1: [PASS] shared_copy_and_last_owner
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9345735Z 1: [PASS] shared_copy_assign_replaces
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9346004Z 1: [PASS] shared_move_construct
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9346267Z 1: [PASS] shared_move_assign_replaces
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9346545Z 1: [PASS] shared_assign_same_group
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9346795Z 1: [PASS] shared_self_assignment
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9347037Z 1: [PASS] shared_assign_empty
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9347275Z 1: [PASS] shared_reset
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9347492Z 1: [PASS] shared_swap
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9347705Z 1: [PASS] shared_exception
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9347940Z 1: 26 tests, 0 failures
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9348225Z 1/2 Test #1: smart_ptr_tests ..................   Passed    0.02 sec
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9406805Z test 2
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9407182Z     Start 2: allocation_failure_test
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9407473Z 
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9407789Z 2: Test command: /home/runner/work/Lab5_cpp/Lab5_cpp/build/allocation_failure_test
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9408456Z 2: Working Directory: /home/runner/work/Lab5_cpp/Lab5_cpp/build
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9408954Z 2: Test timeout computed to be: 1500
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9518104Z 2: [PASS] control block allocation failure: resource deleted exactly once
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9524847Z 2/2 Test #2: allocation_failure_test ..........   Passed    0.01 sec
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9529062Z 
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9529251Z 100% tests passed out of 2
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9529495Z 
+Linux ASan and UBSan	Test	2026-12-22T14:39:31.9529653Z Total Test time (real) =   0.08 sec
+Linux ASan and UBSan	Post Run actions/checkout@v6	﻿2026-12-22T14:39:31.9950067Z Post job cleanup.
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0718478Z [command]/usr/bin/git version
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0764613Z git version 2.56.1
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0801860Z Temporarily overriding HOME='/home/runner/work/_temp/91be23ad-06d4-4cde-a6c6-1c4e9e0f7393' before making global git config changes
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0803357Z Adding repository directory to the temporary git global config as a safe directory
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0807175Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Lab5_cpp/Lab5_cpp
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0840162Z Removing SSH command configuration
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0846263Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.0881111Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1252605Z Removing HTTP extra header
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1256769Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1292464Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1612911Z Removing includeIf entries pointing to credentials config files
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1623135Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1649693Z includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1650445Z includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1651019Z includeif.gitdir:/github/workspace/.git.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1651573Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1658814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1683249Z /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1696186Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1739146Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1765019Z /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1777080Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1828375Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1853776Z /github/runner_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1864845Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1928756Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1956590Z /github/runner_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.1963755Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.2030536Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Linux ASan and UBSan	Post Run actions/checkout@v6	2026-12-22T14:39:32.2340391Z Removing credentials config '/home/runner/work/_temp/git-credentials-e5813edc-bb52-4f2f-925b-c69bfd0525f8.config'
+Linux ASan and UBSan	Complete job	﻿2026-12-22T14:39:32.2498843Z Cleaning up orphan processes
+windows-latest	Set up job	﻿2026-12-22T14:39:24.5197201Z Current runner version: '2.338.2'
+windows-latest	Set up job	2026-12-22T14:39:24.5319438Z ##[group]Runner Image Provisioner
+windows-latest	Set up job	2026-12-22T14:39:24.5320236Z Hosted Compute Agent
+windows-latest	Set up job	2026-12-22T14:39:24.5320594Z Version: 20261207.648
+windows-latest	Set up job	2026-12-22T14:39:24.5320959Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+windows-latest	Set up job	2026-12-22T14:39:24.5321613Z Build Date: 2026-12-07T12:11:09Z
+windows-latest	Set up job	2026-12-22T14:39:24.5322448Z Worker ID: {9047244f-54d6-4bbf-8c89-bb69023963e0}
+windows-latest	Set up job	2026-12-22T14:39:24.5323069Z Region: eastus2
+windows-latest	Set up job	2026-12-22T14:39:24.5323526Z Cloud: Azure
+windows-latest	Set up job	2026-12-22T14:39:24.5323965Z ##[endgroup]
+windows-latest	Set up job	2026-12-22T14:39:24.5325640Z ##[group]Operating System
+windows-latest	Set up job	2026-12-22T14:39:24.5326318Z Microsoft Windows Server 2025
+windows-latest	Set up job	2026-12-22T14:39:24.5326833Z 10.0.26100
+windows-latest	Set up job	2026-12-22T14:39:24.5327296Z Datacenter
+windows-latest	Set up job	2026-12-22T14:39:24.5327634Z ##[endgroup]
+windows-latest	Set up job	2026-12-22T14:39:24.5327953Z ##[group]Runner Image
+windows-latest	Set up job	2026-12-22T14:39:24.5328312Z Image: windows-2025-vs2026
+windows-latest	Set up job	2026-12-22T14:39:24.5328677Z Version: 20261213.340.1
+windows-latest	Set up job	2026-12-22T14:39:24.5329728Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+windows-latest	Set up job	2026-12-22T14:39:24.5331506Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+windows-latest	Set up job	2026-12-22T14:39:24.5332235Z ##[endgroup]
+windows-latest	Set up job	2026-12-22T14:39:24.5333012Z ##[group]GITHUB_TOKEN Permissions
+windows-latest	Set up job	2026-12-22T14:39:24.5334832Z Contents: read
+windows-latest	Set up job	2026-12-22T14:39:24.5335306Z Metadata: read
+windows-latest	Set up job	2026-12-22T14:39:24.5335768Z ##[endgroup]
+windows-latest	Set up job	2026-12-22T14:39:24.5337913Z Secret source: Actions
+windows-latest	Set up job	2026-12-22T14:39:24.5338677Z Cache mode: write
+windows-latest	Set up job	2026-12-22T14:39:24.5339341Z Prepare workflow directory
+windows-latest	Set up job	2026-12-22T14:39:24.5634846Z Prepare all required actions
+windows-latest	Set up job	2026-12-22T14:39:24.5697539Z Getting action download info
+windows-latest	Set up job	2026-12-22T14:39:24.8901161Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+windows-latest	Set up job	2026-12-22T14:39:25.0097055Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+windows-latest	Set up job	2026-12-22T14:39:25.3026665Z Complete job name: windows-latest
+windows-latest	Run actions/checkout@v6	﻿2026-12-22T14:39:25.4799054Z ##[group]Run actions/checkout@v6
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4800360Z with:
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4800653Z   repository: BOBUS2317/Lab5_cpp
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4803247Z   token: ***
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4803524Z   ssh-strict: true
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4803793Z   ssh-user: git
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4804071Z   persist-credentials: true
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4804376Z   clean: true
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4804659Z   sparse-checkout-cone-mode: true
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4805163Z   fetch-depth: 1
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4805422Z   fetch-tags: false
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4805692Z   show-progress: true
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4805998Z   lfs: false
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4806263Z   submodules: false
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4806539Z   set-safe-directory: true
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4806865Z   allow-unsafe-pr-checkout: false
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.4807337Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.6279970Z Syncing repository: BOBUS2317/Lab5_cpp
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.6281623Z ##[group]Getting Git version info
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.6282093Z Working directory is 'D:\a\Lab5_cpp\Lab5_cpp'
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:25.7036022Z [command]"C:\Program Files\Git\bin\git.exe" version
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.1332012Z git version 2.56.1.windows.2
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.1378410Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.1394452Z Temporarily overriding HOME='D:\a\_temp\dd718bbc-5da2-4613-8a19-b530df2bdab4' before making global git config changes
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.1396442Z Adding repository directory to the temporary git global config as a safe directory
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.1403298Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Lab5_cpp\Lab5_cpp
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.2253228Z Deleting the contents of 'D:\a\Lab5_cpp\Lab5_cpp'
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.2258767Z ##[group]Determining repository object format
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.2261054Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.2262383Z ##[group]Initializing the repository
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.2269030Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Lab5_cpp\Lab5_cpp
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.3350313Z Initialized empty Git repository in D:/a/Lab5_cpp/Lab5_cpp/.git/
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.3398754Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/BOBUS2317/Lab5_cpp
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4237331Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4239205Z ##[group]Disabling automatic garbage collection
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4247233Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4630049Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4631633Z ##[group]Setting up auth
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4633936Z Removing SSH command configuration
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.4641051Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:26.5013391Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:27.8134190Z Removing HTTP extra header
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:27.8143338Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:27.8462093Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:28.3474639Z Removing includeIf entries pointing to credentials config files
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:28.3486076Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:28.3833826Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:28.9126316Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:28.9480732Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git.path D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:28.9814232Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:29.0178950Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:29.0496405Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:29.0828304Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:29.0828881Z ##[group]Fetching the repository
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:29.0840871Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/tags/v1.0.0:refs/tags/v1.0.0
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.0597474Z From https://github.com/BOBUS2317/Lab5_cpp
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.0598092Z  * [new tag]         v1.0.0     -> v1.0.0
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.0644587Z [command]"C:\Program Files\Git\bin\git.exe" tag --list v1.0.0
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1006989Z v1.0.0
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1053379Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/tags/v1.0.0^{commit}
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1396056Z 92d02220e8091ebf1f2e9029553820a8716c1b7c
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1433419Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1433765Z ##[group]Determining the checkout info
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1434952Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1442919Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.1848046Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2191465Z ##[group]Checking out the ref
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2199348Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/tags/v1.0.0
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2736620Z Note: switching to 'refs/tags/v1.0.0'.
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2736913Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2737393Z You are in 'detached HEAD' state. You can look around, make experimental
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2737889Z changes and commit them, and you can discard any commits you make in this
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2738389Z state without impacting any branches by switching back to a branch.
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2738671Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2738848Z If you want to create a new branch to retain commits you create, you may
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2739179Z do so (now or later) by using -c with the switch command. Example:
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2739429Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2739538Z   git switch -c <new-branch-name>
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2739863Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2739966Z Or undo this operation with:
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2740204Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2740370Z   git switch -
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2740482Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2740618Z Turn off this advice by setting config variable advice.detachedHead to false
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2740816Z 
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2741017Z HEAD is now at 92d0222 Make file resource test portable and preserve allocation fault injection
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.2840793Z ##[endgroup]
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.3259710Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+windows-latest	Run actions/checkout@v6	2026-12-22T14:39:30.3555391Z 92d02220e8091ebf1f2e9029553820a8716c1b7c
+windows-latest	Configure	﻿2026-12-22T14:39:30.4007211Z ##[group]Run cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+windows-latest	Configure	2026-12-22T14:39:30.4007872Z ^[[36;1mcmake -S . -B build -DCMAKE_BUILD_TYPE=Release^[[0m
+windows-latest	Configure	2026-12-22T14:39:30.4491783Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+windows-latest	Configure	2026-12-22T14:39:30.4492110Z ##[endgroup]
+windows-latest	Configure	2026-12-22T14:39:48.5080702Z -- Building for: Visual Studio 18 2026
+windows-latest	Configure	2026-12-22T14:39:48.5081213Z -- The CXX compiler identification is MSVC 19.52.37032.0
+windows-latest	Configure	2026-12-22T14:39:48.6236045Z -- Detecting CXX compiler ABI info
+windows-latest	Configure	2026-12-22T14:39:49.7896351Z -- Detecting CXX compiler ABI info - done
+windows-latest	Configure	2026-12-22T14:39:49.8189304Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+windows-latest	Configure	2026-12-22T14:39:49.8234959Z -- Detecting CXX compile features
+windows-latest	Configure	2026-12-22T14:39:49.8286267Z -- Detecting CXX compile features - done
+windows-latest	Configure	2026-12-22T14:39:50.3173011Z -- Configuring done (18.9s)
+windows-latest	Configure	2026-12-22T14:39:50.3636629Z -- Generating done (0.0s)
+windows-latest	Configure	2026-12-22T14:39:50.3794967Z CMake Warning (unused-cli):
+windows-latest	Configure	2026-12-22T14:39:50.3795375Z   Manually-specified variables were not used by the project:
+windows-latest	Configure	2026-12-22T14:39:50.3795755Z 
+windows-latest	Configure	2026-12-22T14:39:50.3795839Z     CMAKE_BUILD_TYPE
+windows-latest	Configure	2026-12-22T14:39:50.3795938Z 
+windows-latest	Configure	2026-12-22T14:39:50.3795941Z 
+windows-latest	Configure	2026-12-22T14:39:50.3810024Z -- Build files have been written to: D:/a/Lab5_cpp/Lab5_cpp/build
+windows-latest	Build	﻿2026-12-22T14:39:50.6926289Z ##[group]Run cmake --build build --config Release --parallel
+windows-latest	Build	2026-12-22T14:39:50.6927195Z ^[[36;1mcmake --build build --config Release --parallel^[[0m
+windows-latest	Build	2026-12-22T14:39:50.6981022Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+windows-latest	Build	2026-12-22T14:39:50.6981293Z ##[endgroup]
+windows-latest	Build	2026-12-22T14:39:51.2221053Z MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
+windows-latest	Build	2026-12-22T14:39:52.0041942Z 
+windows-latest	Build	2026-12-22T14:39:52.4982712Z   1>Checking Build System
+windows-latest	Build	2026-12-22T14:39:52.9219427Z   Building Custom Rule D:/a/Lab5_cpp/Lab5_cpp/CMakeLists.txt
+windows-latest	Build	2026-12-22T14:39:53.1533383Z   allocation_failure_test.cpp
+windows-latest	Build	2026-12-22T14:39:53.1695896Z   Building Custom Rule D:/a/Lab5_cpp/Lab5_cpp/CMakeLists.txt
+windows-latest	Build	2026-12-22T14:39:53.1727101Z   Building Custom Rule D:/a/Lab5_cpp/Lab5_cpp/CMakeLists.txt
+windows-latest	Build	2026-12-22T14:39:53.3295052Z   smart_ptr_tests.cpp
+windows-latest	Build	2026-12-22T14:39:53.3295959Z   main.cpp
+windows-latest	Build	2026-12-22T14:39:55.5687525Z   allocation_failure_test.vcxproj -> D:\a\Lab5_cpp\Lab5_cpp\build\Release\allocation_failure_test.exe
+windows-latest	Build	2026-12-22T14:39:55.5690140Z   smart_ptr_tests.vcxproj -> D:\a\Lab5_cpp\Lab5_cpp\build\Release\smart_ptr_tests.exe
+windows-latest	Build	2026-12-22T14:39:55.5759858Z   lab5_demo.vcxproj -> D:\a\Lab5_cpp\Lab5_cpp\build\Release\lab5_demo.exe
+windows-latest	Build	2026-12-22T14:39:55.6326377Z   Building Custom Rule D:/a/Lab5_cpp/Lab5_cpp/CMakeLists.txt
+windows-latest	Unit tests	﻿2026-12-22T14:39:55.8510187Z ##[group]Run ctest --test-dir build -C Release --output-on-failure --verbose
+windows-latest	Unit tests	2026-12-22T14:39:55.8510826Z ^[[36;1mctest --test-dir build -C Release --output-on-failure --verbose^[[0m
+windows-latest	Unit tests	2026-12-22T14:39:55.8567072Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+windows-latest	Unit tests	2026-12-22T14:39:55.8567375Z ##[endgroup]
+windows-latest	Unit tests	2026-12-22T14:39:57.5876947Z UpdateCTestConfiguration  from :D:/a/Lab5_cpp/Lab5_cpp/build/DartConfiguration.tcl
+windows-latest	Unit tests	2026-12-22T14:39:57.5877746Z Parse Config file:D:/a/Lab5_cpp/Lab5_cpp/build/DartConfiguration.tcl
+windows-latest	Unit tests	2026-12-22T14:39:58.0027158Z Test project D:/a/Lab5_cpp/Lab5_cpp/build
+windows-latest	Unit tests	2026-12-22T14:39:58.0204068Z Constructing a list of tests
+windows-latest	Unit tests	2026-12-22T14:39:58.1338078Z Done constructing a list of tests
+windows-latest	Unit tests	2026-12-22T14:39:58.1338446Z Updating test list for fixtures
+windows-latest	Unit tests	2026-12-22T14:39:58.1338628Z Added 0 tests to meet fixture requirements
+windows-latest	Unit tests	2026-12-22T14:39:58.1345872Z Checking test dependency graph...
+windows-latest	Unit tests	2026-12-22T14:39:58.1346155Z Checking test dependency graph end
+windows-latest	Unit tests	2026-12-22T14:39:58.1483713Z test 1
+windows-latest	Unit tests	2026-12-22T14:39:58.1487641Z     Start 1: smart_ptr_tests
+windows-latest	Unit tests	2026-12-22T14:39:58.1489861Z 
+windows-latest	Unit tests	2026-12-22T14:39:58.1490072Z 1: Test command: D:\a\Lab5_cpp\Lab5_cpp\build\Release\smart_ptr_tests.exe
+windows-latest	Unit tests	2026-12-22T14:39:58.1490484Z 1: Working Directory: D:/a/Lab5_cpp/Lab5_cpp/build
+windows-latest	Unit tests	2026-12-22T14:39:58.1490700Z 1: Test timeout computed to be: 1500
+windows-latest	Unit tests	2026-12-22T14:39:58.1747588Z 1: [PASS] unique_empty
+windows-latest	Unit tests	2026-12-22T14:39:58.1748022Z 1: [PASS] unique_access
+windows-latest	Unit tests	2026-12-22T14:39:58.1748230Z 1: [PASS] unique_move_construct
+windows-latest	Unit tests	2026-12-22T14:39:58.1748476Z 1: [PASS] unique_move_assign
+windows-latest	Unit tests	2026-12-22T14:39:58.1748704Z 1: [PASS] unique_move_empty_and_self
+windows-latest	Unit tests	2026-12-22T14:39:58.1748954Z 1: [PASS] unique_release
+windows-latest	Unit tests	2026-12-22T14:39:58.1749201Z 1: [PASS] unique_reset
+windows-latest	Unit tests	2026-12-22T14:39:58.1749393Z 1: [PASS] unique_swap
+windows-latest	Unit tests	2026-12-22T14:39:58.1749593Z 1: [PASS] unique_custom_delete
+windows-latest	Unit tests	2026-12-22T14:39:58.1749830Z 1: [PASS] unique_deleter_move
+windows-latest	Unit tests	2026-12-22T14:39:58.1750062Z 1: [PASS] unique_deleter_swap
+windows-latest	Unit tests	2026-12-22T14:39:58.1750297Z 1: [PASS] unique_function_delete
+windows-latest	Unit tests	2026-12-22T14:39:58.1750946Z 1: [PASS] unique_file_delete
+windows-latest	Unit tests	2026-12-22T14:39:58.1751170Z 1: [PASS] unique_exception
+windows-latest	Unit tests	2026-12-22T14:39:58.1751372Z 1: [PASS] shared_empty
+windows-latest	Unit tests	2026-12-22T14:39:58.1751563Z 1: [PASS] shared_access
+windows-latest	Unit tests	2026-12-22T14:39:58.1751771Z 1: [PASS] shared_copy_and_last_owner
+windows-latest	Unit tests	2026-12-22T14:39:58.1752034Z 1: [PASS] shared_copy_assign_replaces
+windows-latest	Unit tests	2026-12-22T14:39:58.1752285Z 1: [PASS] shared_move_construct
+windows-latest	Unit tests	2026-12-22T14:39:58.1752520Z 1: [PASS] shared_move_assign_replaces
+windows-latest	Unit tests	2026-12-22T14:39:58.1752760Z 1: [PASS] shared_assign_same_group
+windows-latest	Unit tests	2026-12-22T14:39:58.1753347Z 1: [PASS] shared_self_assignment
+windows-latest	Unit tests	2026-12-22T14:39:58.1753602Z 1: [PASS] shared_assign_empty
+windows-latest	Unit tests	2026-12-22T14:39:58.1753827Z 1: [PASS] shared_reset
+windows-latest	Unit tests	2026-12-22T14:39:58.1754025Z 1: [PASS] shared_swap
+windows-latest	Unit tests	2026-12-22T14:39:58.1754224Z 1: [PASS] shared_exception
+windows-latest	Unit tests	2026-12-22T14:39:58.1754436Z 1: 26 tests, 0 failures
+windows-latest	Unit tests	2026-12-22T14:39:58.1760023Z 1/2 Test #1: smart_ptr_tests ..................   Passed    0.03 sec
+windows-latest	Unit tests	2026-12-22T14:39:58.2097218Z test 2
+windows-latest	Unit tests	2026-12-22T14:39:58.2097745Z     Start 2: allocation_failure_test
+windows-latest	Unit tests	2026-12-22T14:39:58.2098069Z 
+windows-latest	Unit tests	2026-12-22T14:39:58.2098575Z 2: Test command: D:\a\Lab5_cpp\Lab5_cpp\build\Release\allocation_failure_test.exe
+windows-latest	Unit tests	2026-12-22T14:39:58.2099002Z 2: Working Directory: D:/a/Lab5_cpp/Lab5_cpp/build
+windows-latest	Unit tests	2026-12-22T14:39:58.2099471Z 2: Test timeout computed to be: 1500
+windows-latest	Unit tests	2026-12-22T14:39:58.2190401Z 2: [PASS] control block allocation failure: resource deleted exactly once
+windows-latest	Unit tests	2026-12-22T14:39:58.2198000Z 2/2 Test #2: allocation_failure_test ..........   Passed    0.01 sec
+windows-latest	Unit tests	2026-12-22T14:39:58.2206496Z 
+windows-latest	Unit tests	2026-12-22T14:39:58.2206633Z 100% tests passed out of 2
+windows-latest	Unit tests	2026-12-22T14:39:58.2207160Z 
+windows-latest	Unit tests	2026-12-22T14:39:58.2207633Z Total Test time (real) =   0.20 sec
+windows-latest	Demonstration	﻿2026-12-22T14:39:58.3836295Z ##[group]Run cmake --install build --prefix dist
+windows-latest	Demonstration	2026-12-22T14:39:58.3836658Z ^[[36;1mcmake --install build --prefix dist^[[0m
+windows-latest	Demonstration	2026-12-22T14:39:58.3836844Z ^[[36;1m./dist/bin/lab5_demo^[[0m
+windows-latest	Demonstration	2026-12-22T14:39:58.3892935Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+windows-latest	Demonstration	2026-12-22T14:39:58.3893188Z ##[endgroup]
+windows-latest	Demonstration	2026-12-22T14:39:58.6307975Z -- Install configuration: "Release"
+windows-latest	Demonstration	2026-12-22T14:39:58.6315899Z -- Installing: D:/a/Lab5_cpp/Lab5_cpp/dist/bin/lab5_demo.exe
+windows-latest	Demonstration	2026-12-22T14:39:58.6322324Z -- Installing: D:/a/Lab5_cpp/Lab5_cpp/dist/include/unique_ptr.hpp
+windows-latest	Demonstration	2026-12-22T14:39:58.6325584Z -- Installing: D:/a/Lab5_cpp/Lab5_cpp/dist/include/shared_ptr.hpp
+windows-latest	Demonstration	2026-12-22T14:39:58.6328666Z -- Installing: D:/a/Lab5_cpp/Lab5_cpp/dist/README.md
+windows-latest	Demonstration	2026-12-22T14:39:58.6485002Z === Unique ownership ===
+windows-latest	Demonstration	2026-12-22T14:39:58.6485343Z Resource(10) created
+windows-latest	Demonstration	2026-12-22T14:39:58.6485554Z Source empty: true; value: 10
+windows-latest	Demonstration	2026-12-22T14:39:58.6485832Z Resource(20) created
+windows-latest	Demonstration	2026-12-22T14:39:58.6486027Z Resource(10) destroyed
+windows-latest	Demonstration	2026-12-22T14:39:58.6486312Z Resource(20) destroyed
+windows-latest	Demonstration	2026-12-22T14:39:58.6486494Z === Shared ownership ===
+windows-latest	Demonstration	2026-12-22T14:39:58.6486681Z Resource(30) created
+windows-latest	Demonstration	2026-12-22T14:39:58.6486878Z Owners after copy and move: 2
+windows-latest	Demonstration	2026-12-22T14:39:58.6487088Z Owners after reset: 1
+windows-latest	Demonstration	2026-12-22T14:39:58.6487271Z Resource(30) destroyed
+windows-latest	Demonstration	2026-12-22T14:39:58.6487483Z === Exception and custom deleter ===
+windows-latest	Demonstration	2026-12-22T14:39:58.6487716Z Resource(40) created
+windows-latest	Demonstration	2026-12-22T14:39:58.6487902Z Custom deleter
+windows-latest	Demonstration	2026-12-22T14:39:58.6488082Z Resource(40) destroyed
+windows-latest	Demonstration	2026-12-22T14:39:58.6488290Z Caught: demonstration exception
+windows-latest	Package	﻿2026-12-22T14:39:58.7390315Z ##[group]Run cpack -C Release
+windows-latest	Package	2026-12-22T14:39:58.7390568Z ^[[36;1mcpack -C Release^[[0m
+windows-latest	Package	2026-12-22T14:39:58.7443093Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+windows-latest	Package	2026-12-22T14:39:58.7443345Z ##[endgroup]
+windows-latest	Package	2026-12-22T14:40:02.1185230Z CPack: Create package using ZIP
+windows-latest	Package	2026-12-22T14:40:02.1353777Z CPack: Install projects
+windows-latest	Package	2026-12-22T14:40:02.2488991Z CPack: - Install project: Lab5SmartPointers [Release]
+windows-latest	Package	2026-12-22T14:40:02.3160933Z CPack: Create package
+windows-latest	Package	2026-12-22T14:40:02.5455466Z CPack: - package: D:/a/Lab5_cpp/Lab5_cpp/build/lab5-1.0.0-Windows-AMD64.zip generated.
+windows-latest	Run actions/upload-artifact@v4	﻿2026-12-22T14:40:02.8705913Z ##[group]Run actions/upload-artifact@v4
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8706213Z with:
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8706361Z   name: package-windows-latest
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8706540Z   path: build/lab5-*.zip
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8706694Z   if-no-files-found: error
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8706849Z   compression-level: 6
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8706986Z   overwrite: false
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8707127Z   include-hidden-files: false
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:02.8707285Z ##[endgroup]
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.0331425Z (node:5176) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.0332144Z (Use `node --trace-deprecation ...` to show where the warning was created)
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.0405154Z With the provided path, there will be 1 file uploaded
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.0408946Z Artifact name is valid!
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.0410304Z Root directory input is valid!
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.3175305Z Beginning upload of artifact content to blob storage
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.3255051Z (node:5176) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.3732653Z Uploaded bytes 12578
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.3907022Z Finished uploading artifact content to blob storage!
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.3907726Z SHA256 digest of uploaded artifact zip is bd27a9957e5f0886c0bbf13561dd73a3761a8ee0b014b96a96f12131717bae8c
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.3909805Z Finalizing artifact upload
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.7564531Z Artifact package-windows-latest.zip successfully finalized. Artifact ID 17557474750
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.7567398Z Artifact package-windows-latest has been successfully uploaded! Final size is 12578 bytes. Artifact ID is 17557474750
+windows-latest	Run actions/upload-artifact@v4	2026-12-22T14:40:03.7578403Z Artifact download URL: https://github.com/BOBUS2317/Lab5_cpp/actions/runs/51084849736/artifacts/17557474750
+windows-latest	Upload test logs	﻿2026-12-22T14:40:03.7892691Z ##[group]Run actions/upload-artifact@v4
+windows-latest	Upload test logs	2026-12-22T14:40:03.7892968Z with:
+windows-latest	Upload test logs	2026-12-22T14:40:03.7893114Z   name: test-log-windows-latest
+windows-latest	Upload test logs	2026-12-22T14:40:03.7893299Z   path: build/Testing/Temporary/LastTest.log
+windows-latest	Upload test logs	2026-12-22T14:40:03.7893496Z   if-no-files-found: warn
+windows-latest	Upload test logs	2026-12-22T14:40:03.7893654Z   compression-level: 6
+windows-latest	Upload test logs	2026-12-22T14:40:03.7893799Z   overwrite: false
+windows-latest	Upload test logs	2026-12-22T14:40:03.7893942Z   include-hidden-files: false
+windows-latest	Upload test logs	2026-12-22T14:40:03.7894102Z ##[endgroup]
+windows-latest	Upload test logs	2026-12-22T14:40:03.9452767Z (node:3992) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+windows-latest	Upload test logs	2026-12-22T14:40:03.9453500Z (Use `node --trace-deprecation ...` to show where the warning was created)
+windows-latest	Upload test logs	2026-12-22T14:40:03.9497291Z With the provided path, there will be 1 file uploaded
+windows-latest	Upload test logs	2026-12-22T14:40:03.9501064Z Artifact name is valid!
+windows-latest	Upload test logs	2026-12-22T14:40:03.9502527Z Root directory input is valid!
+windows-latest	Upload test logs	2026-12-22T14:40:04.1743968Z Beginning upload of artifact content to blob storage
+windows-latest	Upload test logs	2026-12-22T14:40:04.1886964Z (node:3992) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+windows-latest	Upload test logs	2026-12-22T14:40:04.2136284Z Uploaded bytes 646
+windows-latest	Upload test logs	2026-12-22T14:40:04.2288793Z Finished uploading artifact content to blob storage!
+windows-latest	Upload test logs	2026-12-22T14:40:04.2289374Z SHA256 digest of uploaded artifact zip is cd445d6b867c1ed0c9d0fc3b7c2143f6cdff8c193462cbfcacd1c511fdd52ee4
+windows-latest	Upload test logs	2026-12-22T14:40:04.2291063Z Finalizing artifact upload
+windows-latest	Upload test logs	2026-12-22T14:40:04.5760516Z Artifact test-log-windows-latest.zip successfully finalized. Artifact ID 17558665819
+windows-latest	Upload test logs	2026-12-22T14:40:04.5761529Z Artifact test-log-windows-latest has been successfully uploaded! Final size is 646 bytes. Artifact ID is 17558665819
+windows-latest	Upload test logs	2026-12-22T14:40:04.5771227Z Artifact download URL: https://github.com/BOBUS2317/Lab5_cpp/actions/runs/51084849736/artifacts/17558665819
+windows-latest	Post Run actions/checkout@v6	﻿2026-12-22T14:40:04.6114491Z Post job cleanup.
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.7372348Z [command]"C:\Program Files\Git\bin\git.exe" version
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.7657645Z git version 2.56.1.windows.2
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.7719644Z Temporarily overriding HOME='D:\a\_temp\1e5f375c-edfd-4e52-9c50-ac840e931b3b' before making global git config changes
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.7720322Z Adding repository directory to the temporary git global config as a safe directory
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.7729358Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Lab5_cpp\Lab5_cpp
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.8057910Z Removing SSH command configuration
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.8068675Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:04.8412535Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.3500535Z Removing HTTP extra header
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.3509263Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.3821471Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8591695Z Removing includeIf entries pointing to credentials config files
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8602324Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8863859Z includeif.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8864771Z includeif.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8865139Z includeif.gitdir:/github/workspace/.git.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8865448Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.8907758Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.9170584Z D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.9213515Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git.path D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.9509375Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.9773051Z D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:05.9817029Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.0101656Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.0359666Z /github/runner_temp/git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.0412216Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.0752824Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.1026862Z /github/runner_temp/git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.1070605Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.1395640Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+windows-latest	Post Run actions/checkout@v6	2026-12-22T14:40:06.6278682Z Removing credentials config 'D:\a\_temp\git-credentials-419a3c79-e0cc-49c4-9755-0e8895ddaba9.config'
+windows-latest	Complete job	﻿2026-12-22T14:40:06.6467095Z Cleaning up orphan processes
+windows-latest	Complete job	2026-12-22T14:40:06.6690360Z Terminate orphan process: pid (10016) (vctip)
+windows-latest	Complete job	2026-12-22T14:40:06.6723802Z Terminate orphan process: pid (8752) (MSBuild)
+windows-latest	Complete job	2026-12-22T14:40:06.6769634Z Terminate orphan process: pid (9656) (MSBuild)
+windows-latest	Complete job	2026-12-22T14:40:06.7198116Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+ubuntu-latest	Set up job	﻿2026-12-22T14:39:35.9208963Z Current runner version: '2.338.2'
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9228212Z ##[group]Runner Image Provisioner
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9229021Z Hosted Compute Agent
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9229446Z Version: 20261207.648
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9229895Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9230423Z Build Date: 2026-12-07T12:11:09Z
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9231168Z Worker ID: {7d962cbf-b300-463f-bfef-bc910a350d6c}
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9231747Z Region: us-west-2
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9232144Z Cloud: AWS
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9232507Z ##[endgroup]
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9233527Z ##[group]Operating System
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9233971Z Ubuntu
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9234369Z 26.04.1
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9234736Z LTS
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9235094Z ##[endgroup]
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9235560Z ##[group]Runner Image
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9235975Z Image: ubuntu-26.04
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9236391Z Version: 20261214.36.1
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9237141Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9238478Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9239160Z ##[endgroup]
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9240202Z ##[group]GITHUB_TOKEN Permissions
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9242088Z Contents: read
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9242520Z Metadata: read
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9242946Z ##[endgroup]
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9244440Z Secret source: Actions
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9245106Z Cache mode: write
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9245588Z Prepare workflow directory
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9472655Z Prepare all required actions
+ubuntu-latest	Set up job	2026-12-22T14:39:35.9524765Z Getting action download info
+ubuntu-latest	Set up job	2026-12-22T14:39:36.3855303Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+ubuntu-latest	Set up job	2026-12-22T14:39:37.6333422Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+ubuntu-latest	Set up job	2026-12-22T14:39:37.9050135Z Complete job name: ubuntu-latest
+ubuntu-latest	Run actions/checkout@v6	﻿2026-12-22T14:39:37.9652875Z ##[group]Run actions/checkout@v6
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9653480Z with:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9653889Z   repository: BOBUS2317/Lab5_cpp
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9656109Z   token: ***
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9656472Z   ssh-strict: true
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9656797Z   ssh-user: git
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9657115Z   persist-credentials: true
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9657581Z   clean: true
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9657955Z   sparse-checkout-cone-mode: true
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9658322Z   fetch-depth: 1
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9658650Z   fetch-tags: false
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9658968Z   show-progress: true
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9659347Z   lfs: false
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9659652Z   submodules: false
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9659998Z   set-safe-directory: true
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9660372Z   allow-unsafe-pr-checkout: false
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:37.9660819Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0453058Z Syncing repository: BOBUS2317/Lab5_cpp
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0454719Z ##[group]Getting Git version info
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0455189Z Working directory is '/home/runner/work/Lab5_cpp/Lab5_cpp'
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0456148Z [command]/usr/bin/git version
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0456505Z git version 2.56.1
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0486325Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0493516Z Temporarily overriding HOME='/home/runner/work/_temp/62700189-8a8c-4f9a-8049-0e4f3c0abf74' before making global git config changes
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0494744Z Adding repository directory to the temporary git global config as a safe directory
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0495682Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Lab5_cpp/Lab5_cpp
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0906740Z Deleting the contents of '/home/runner/work/Lab5_cpp/Lab5_cpp'
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0908175Z ##[group]Determining repository object format
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0908944Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0909607Z ##[group]Initializing the repository
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.0910120Z [command]/usr/bin/git init /home/runner/work/Lab5_cpp/Lab5_cpp
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1994112Z hint: Using 'master' as the name for the initial branch. This default branch name
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1995236Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1996143Z hint: to use in all of your new repositories, which will suppress this warning,
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1996587Z hint: call:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1996919Z hint:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1997353Z hint: 	git config --global init.defaultBranch <name>
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1997721Z hint:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1998161Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1998700Z hint: 'development'. The just-created branch can be renamed via this command:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1999354Z hint:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.1999720Z hint: 	git branch -m <name>
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2000032Z hint:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2000449Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2017451Z Initialized empty Git repository in /home/runner/work/Lab5_cpp/Lab5_cpp/.git/
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2026649Z [command]/usr/bin/git remote add origin https://github.com/BOBUS2317/Lab5_cpp
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2088277Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2088915Z ##[group]Disabling automatic garbage collection
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2090750Z [command]/usr/bin/git config --local gc.auto 0
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2119876Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2120446Z ##[group]Setting up auth
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2121154Z Removing SSH command configuration
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2122069Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.2147642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5530448Z Removing HTTP extra header
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5536389Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5558943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5732467Z Removing includeIf entries pointing to credentials config files
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5737343Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5759012Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5932695Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5958688Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.5978161Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.6002525Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.6027192Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.6045537Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.6050545Z ##[group]Fetching the repository
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:38.6051456Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/tags/v1.0.0:refs/tags/v1.0.0
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0724542Z From https://github.com/BOBUS2317/Lab5_cpp
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0725139Z  * [new tag]         v1.0.0     -> v1.0.0
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0733484Z [command]/usr/bin/git tag --list v1.0.0
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0759917Z v1.0.0
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0765872Z [command]/usr/bin/git rev-parse refs/tags/v1.0.0^{commit}
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0784131Z 92d02220e8091ebf1f2e9029553820a8716c1b7c
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0786460Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0787057Z ##[group]Determining the checkout info
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0787790Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0791623Z [command]/usr/bin/git sparse-checkout disable
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0839051Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0858789Z ##[group]Checking out the ref
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0861665Z [command]/usr/bin/git checkout --progress --force refs/tags/v1.0.0
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0926212Z Note: switching to 'refs/tags/v1.0.0'.
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0926569Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0926953Z You are in 'detached HEAD' state. You can look around, make experimental
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0927550Z changes and commit them, and you can discard any commits you make in this
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0928082Z state without impacting any branches by switching back to a branch.
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0928436Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0928700Z If you want to create a new branch to retain commits you create, you may
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0929182Z do so (now or later) by using -c with the switch command. Example:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0929481Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0929645Z   git switch -c <new-branch-name>
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0929816Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0929973Z Or undo this operation with:
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0930159Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0930299Z   git switch -
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0930463Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0930676Z Turn off this advice by setting config variable advice.detachedHead to false
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0931146Z 
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0931430Z HEAD is now at 92d0222 Make file resource test portable and preserve allocation fault injection
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0944203Z ##[endgroup]
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.0984083Z [command]/usr/bin/git log -1 --format=%H
+ubuntu-latest	Run actions/checkout@v6	2026-12-22T14:39:39.1000019Z 92d02220e8091ebf1f2e9029553820a8716c1b7c
+ubuntu-latest	Configure	﻿2026-12-22T14:39:39.1162064Z ##[group]Run cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+ubuntu-latest	Configure	2026-12-22T14:39:39.1162585Z ^[[36;1mcmake -S . -B build -DCMAKE_BUILD_TYPE=Release^[[0m
+ubuntu-latest	Configure	2026-12-22T14:39:39.4557634Z shell: /usr/bin/bash -e {0}
+ubuntu-latest	Configure	2026-12-22T14:39:39.4558255Z ##[endgroup]
+ubuntu-latest	Configure	2026-12-22T14:39:42.4136242Z -- The CXX compiler identification is GNU 15.2.0
+ubuntu-latest	Configure	2026-12-22T14:39:42.4370743Z -- Detecting CXX compiler ABI info
+ubuntu-latest	Configure	2026-12-22T14:39:42.6159245Z -- Detecting CXX compiler ABI info - done
+ubuntu-latest	Configure	2026-12-22T14:39:42.6623235Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+ubuntu-latest	Configure	2026-12-22T14:39:42.6634145Z -- Detecting CXX compile features
+ubuntu-latest	Configure	2026-12-22T14:39:42.6643661Z -- Detecting CXX compile features - done
+ubuntu-latest	Configure	2026-12-22T14:39:42.6901863Z -- Configuring done (2.8s)
+ubuntu-latest	Configure	2026-12-22T14:39:42.7015728Z -- Generating done (0.0s)
+ubuntu-latest	Configure	2026-12-22T14:39:42.7017550Z -- Build files have been written to: /home/runner/work/Lab5_cpp/Lab5_cpp/build
+ubuntu-latest	Build	﻿2026-12-22T14:39:42.7081473Z ##[group]Run cmake --build build --config Release --parallel
+ubuntu-latest	Build	2026-12-22T14:39:42.7081958Z ^[[36;1mcmake --build build --config Release --parallel^[[0m
+ubuntu-latest	Build	2026-12-22T14:39:42.7110553Z shell: /usr/bin/bash -e {0}
+ubuntu-latest	Build	2026-12-22T14:39:42.7110978Z ##[endgroup]
+ubuntu-latest	Build	2026-12-22T14:39:42.7287779Z [ 16%] Building CXX object CMakeFiles/smart_ptr_tests.dir/tests/smart_ptr_tests.cpp.o
+ubuntu-latest	Build	2026-12-22T14:39:42.7289041Z [ 33%] Building CXX object CMakeFiles/allocation_failure_test.dir/tests/allocation_failure_test.cpp.o
+ubuntu-latest	Build	2026-12-22T14:39:42.7290422Z [ 50%] Building CXX object CMakeFiles/lab5_demo.dir/src/main.cpp.o
+ubuntu-latest	Build	2026-12-22T14:39:44.0241100Z [ 66%] Linking CXX executable allocation_failure_test
+ubuntu-latest	Build	2026-12-22T14:39:44.0680507Z [ 66%] Built target allocation_failure_test
+ubuntu-latest	Build	2026-12-22T14:39:44.0695132Z [ 83%] Linking CXX executable lab5_demo
+ubuntu-latest	Build	2026-12-22T14:39:44.1113072Z [ 83%] Built target lab5_demo
+ubuntu-latest	Build	2026-12-22T14:39:44.4362424Z [100%] Linking CXX executable smart_ptr_tests
+ubuntu-latest	Build	2026-12-22T14:39:44.4802860Z [100%] Built target smart_ptr_tests
+ubuntu-latest	Unit tests	﻿2026-12-22T14:39:44.4867003Z ##[group]Run ctest --test-dir build -C Release --output-on-failure --verbose
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.4867700Z ^[[36;1mctest --test-dir build -C Release --output-on-failure --verbose^[[0m
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.4896597Z shell: /usr/bin/bash -e {0}
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.4896903Z ##[endgroup]
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8678355Z UpdateCTestConfiguration  from :/home/runner/work/Lab5_cpp/Lab5_cpp/build/DartConfiguration.tcl
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8679163Z Parse Config file:/home/runner/work/Lab5_cpp/Lab5_cpp/build/DartConfiguration.tcl
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8813229Z Test project /home/runner/work/Lab5_cpp/Lab5_cpp/build
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8818457Z Constructing a list of tests
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8847100Z Done constructing a list of tests
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8847645Z Updating test list for fixtures
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.8848115Z Added 0 tests to meet fixture requirements
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9225915Z Checking test dependency graph...
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9226597Z Checking test dependency graph end
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9256219Z test 1
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9261090Z     Start 1: smart_ptr_tests
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9261446Z 
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9261945Z 1: Test command: /home/runner/work/Lab5_cpp/Lab5_cpp/build/smart_ptr_tests
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9262861Z 1: Working Directory: /home/runner/work/Lab5_cpp/Lab5_cpp/build
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9263391Z 1: Test timeout computed to be: 1500
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9278068Z 1: [PASS] unique_empty
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9278940Z 1: [PASS] unique_access
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9279326Z 1: [PASS] unique_move_construct
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9279761Z 1: [PASS] unique_move_assign
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9280112Z 1: [PASS] unique_move_empty_and_self
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9280434Z 1: [PASS] unique_release
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9280669Z 1: [PASS] unique_reset
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9281078Z 1: [PASS] unique_swap
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9281334Z 1: [PASS] unique_custom_delete
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9281615Z 1: [PASS] unique_deleter_move
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9281867Z 1: [PASS] unique_deleter_swap
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9282121Z 1: [PASS] unique_function_delete
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9282401Z 1: [PASS] unique_file_delete
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9282680Z 1: [PASS] unique_exception
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9282932Z 1: [PASS] shared_empty
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9283170Z 1: [PASS] shared_access
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9283409Z 1: [PASS] shared_copy_and_last_owner
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9283738Z 1: [PASS] shared_copy_assign_replaces
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9284028Z 1: [PASS] shared_move_construct
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9284297Z 1: [PASS] shared_move_assign_replaces
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9284565Z 1: [PASS] shared_assign_same_group
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9284813Z 1: [PASS] shared_self_assignment
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9285091Z 1: [PASS] shared_assign_empty
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9285356Z 1: [PASS] shared_reset
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9285583Z 1: [PASS] shared_swap
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9285827Z 1: [PASS] shared_exception
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9286074Z 1: 26 tests, 0 failures
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9286411Z 1/2 Test #1: smart_ptr_tests ..................   Passed    0.00 sec
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9307134Z test 2
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9307464Z     Start 2: allocation_failure_test
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9307669Z 
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9307942Z 2: Test command: /home/runner/work/Lab5_cpp/Lab5_cpp/build/allocation_failure_test
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9308515Z 2: Working Directory: /home/runner/work/Lab5_cpp/Lab5_cpp/build
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9308920Z 2: Test timeout computed to be: 1500
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9320335Z 2: [PASS] control block allocation failure: resource deleted exactly once
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9321210Z 2/2 Test #2: allocation_failure_test ..........   Passed    0.00 sec
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9323463Z 
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9323613Z 100% tests passed out of 2
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9323755Z 
+ubuntu-latest	Unit tests	2026-12-22T14:39:44.9323882Z Total Test time (real) =   0.05 sec
+ubuntu-latest	Demonstration	﻿2026-12-22T14:39:44.9405404Z ##[group]Run cmake --install build --prefix dist
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9405980Z ^[[36;1mcmake --install build --prefix dist^[[0m
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9406399Z ^[[36;1m./dist/bin/lab5_demo^[[0m
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9444829Z shell: /usr/bin/bash -e {0}
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9445149Z ##[endgroup]
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9504598Z -- Install configuration: "Release"
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9521207Z -- Installing: /home/runner/work/Lab5_cpp/Lab5_cpp/dist/bin/lab5_demo
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9522159Z -- Installing: /home/runner/work/Lab5_cpp/Lab5_cpp/dist/include/unique_ptr.hpp
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9522724Z -- Installing: /home/runner/work/Lab5_cpp/Lab5_cpp/dist/include/shared_ptr.hpp
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9523276Z -- Installing: /home/runner/work/Lab5_cpp/Lab5_cpp/dist/README.md
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9537846Z === Unique ownership ===
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9538161Z Resource(10) created
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9538473Z Source empty: true; value: 10
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9538755Z Resource(20) created
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9539111Z Resource(10) destroyed
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9539649Z Resource(20) destroyed
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9539968Z === Shared ownership ===
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9540278Z Resource(30) created
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9540557Z Owners after copy and move: 2
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9540963Z Owners after reset: 1
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9541248Z Resource(30) destroyed
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9541524Z === Exception and custom deleter ===
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9541798Z Resource(40) created
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9542075Z Custom deleter
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9542310Z Resource(40) destroyed
+ubuntu-latest	Demonstration	2026-12-22T14:39:44.9542554Z Caught: demonstration exception
+ubuntu-latest	Package	﻿2026-12-22T14:39:44.9565267Z ##[group]Run cpack -C Release
+ubuntu-latest	Package	2026-12-22T14:39:44.9565619Z ^[[36;1mcpack -C Release^[[0m
+ubuntu-latest	Package	2026-12-22T14:39:44.9587452Z shell: /usr/bin/bash -e {0}
+ubuntu-latest	Package	2026-12-22T14:39:44.9587755Z ##[endgroup]
+ubuntu-latest	Package	2026-12-22T14:39:45.2895277Z CPack: Create package using ZIP
+ubuntu-latest	Package	2026-12-22T14:39:45.2899031Z CPack: Install projects
+ubuntu-latest	Package	2026-12-22T14:39:45.2911537Z CPack: - Run preinstall target for: Lab5SmartPointers
+ubuntu-latest	Package	2026-12-22T14:39:45.3226083Z CPack: - Install project: Lab5SmartPointers [Release]
+ubuntu-latest	Package	2026-12-22T14:39:45.3299940Z CPack: Create package
+ubuntu-latest	Package	2026-12-22T14:39:45.3405096Z CPack: - package: /home/runner/work/Lab5_cpp/Lab5_cpp/build/lab5-1.0.0-Linux-x86_64.zip generated.
+ubuntu-latest	Run actions/upload-artifact@v4	﻿2026-12-22T14:39:45.3514063Z ##[group]Run actions/upload-artifact@v4
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3514438Z with:
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3514684Z   name: package-ubuntu-latest
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3514983Z   path: build/lab5-*.zip
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3515274Z   if-no-files-found: error
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3515531Z   compression-level: 6
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3515766Z   overwrite: false
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3516018Z   include-hidden-files: false
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.3516284Z ##[endgroup]
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.4735892Z (node:2499) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.4736883Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.4782571Z With the provided path, there will be 1 file uploaded
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.4783988Z Artifact name is valid!
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.4784595Z Root directory input is valid!
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.8939565Z Beginning upload of artifact content to blob storage
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:45.9067987Z (node:2499) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.2325455Z Uploaded bytes 9874
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.3234799Z Finished uploading artifact content to blob storage!
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.3242036Z SHA256 digest of uploaded artifact zip is db67a3dead3c17e6910fb98b098f699c24914e28794ffb90aec17bde217521ff
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.3242607Z Finalizing artifact upload
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.7399021Z Artifact package-ubuntu-latest.zip successfully finalized. Artifact ID 17557337551
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.7399714Z Artifact package-ubuntu-latest has been successfully uploaded! Final size is 9874 bytes. Artifact ID is 17557337551
+ubuntu-latest	Run actions/upload-artifact@v4	2026-12-22T14:39:46.7404787Z Artifact download URL: https://github.com/BOBUS2317/Lab5_cpp/actions/runs/51084849736/artifacts/17557337551
+ubuntu-latest	Upload test logs	﻿2026-12-22T14:39:46.7531566Z ##[group]Run actions/upload-artifact@v4
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7531903Z with:
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7532175Z   name: test-log-ubuntu-latest
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7532621Z   path: build/Testing/Temporary/LastTest.log
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7532923Z   if-no-files-found: warn
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7533221Z   compression-level: 6
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7533459Z   overwrite: false
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7533731Z   include-hidden-files: false
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.7534004Z ##[endgroup]
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.8781913Z (node:2511) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.8783000Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.8815632Z With the provided path, there will be 1 file uploaded
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.8821799Z Artifact name is valid!
+ubuntu-latest	Upload test logs	2026-12-22T14:39:46.8837063Z Root directory input is valid!
+ubuntu-latest	Upload test logs	2026-12-22T14:39:47.2836853Z Beginning upload of artifact content to blob storage
+ubuntu-latest	Upload test logs	2026-12-22T14:39:47.2961555Z (node:2511) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+ubuntu-latest	Upload test logs	2026-12-22T14:39:47.6218675Z Uploaded bytes 619
+ubuntu-latest	Upload test logs	2026-12-22T14:39:47.7115991Z Finished uploading artifact content to blob storage!
+ubuntu-latest	Upload test logs	2026-12-22T14:39:47.7117007Z SHA256 digest of uploaded artifact zip is 3b8085a759d068094d1db73d3bc8669f6e7e3c58a39dea392bcdcbe1f9c6b1b6
+ubuntu-latest	Upload test logs	2026-12-22T14:39:47.7117583Z Finalizing artifact upload
+ubuntu-latest	Upload test logs	2026-12-22T14:39:48.1218588Z Artifact test-log-ubuntu-latest.zip successfully finalized. Artifact ID 17558156467
+ubuntu-latest	Upload test logs	2026-12-22T14:39:48.1219431Z Artifact test-log-ubuntu-latest has been successfully uploaded! Final size is 619 bytes. Artifact ID is 17558156467
+ubuntu-latest	Upload test logs	2026-12-22T14:39:48.1225270Z Artifact download URL: https://github.com/BOBUS2317/Lab5_cpp/actions/runs/51084849736/artifacts/17558156467
+ubuntu-latest	Post Run actions/checkout@v6	﻿2026-12-22T14:39:48.1366134Z Post job cleanup.
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.1986013Z [command]/usr/bin/git version
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2015721Z git version 2.56.1
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2044190Z Temporarily overriding HOME='/home/runner/work/_temp/ae0df9c8-4e08-40da-bf9f-40feb0661960' before making global git config changes
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2045167Z Adding repository directory to the temporary git global config as a safe directory
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2047358Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Lab5_cpp/Lab5_cpp
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2073049Z Removing SSH command configuration
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2077966Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2102102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2298793Z Removing HTTP extra header
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2303026Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2329520Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2524515Z Removing includeIf entries pointing to credentials config files
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2529533Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2545129Z includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2545888Z includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2546584Z includeif.gitdir:/github/workspace/.git.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2547206Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2551720Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2566054Z /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2573910Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git.path /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2596364Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2610635Z /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2617786Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Lab5_cpp/Lab5_cpp/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2643744Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2661405Z /github/runner_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2666814Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2687735Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2701611Z /github/runner_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2709149Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2735457Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ubuntu-latest	Post Run actions/checkout@v6	2026-12-22T14:39:48.2913303Z Removing credentials config '/home/runner/work/_temp/git-credentials-8e29cce7-c150-4008-94aa-f83541c1ebd2.config'
+ubuntu-latest	Complete job	﻿2026-12-22T14:39:48.3021534Z Cleaning up orphan processes
+ubuntu-latest	Complete job	2026-12-22T14:39:48.3281767Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Publish release	Set up job	﻿2026-12-22T14:40:17.0186055Z Current runner version: '2.338.2'
+Publish release	Set up job	2026-12-22T14:40:17.0216419Z ##[group]Runner Image Provisioner
+Publish release	Set up job	2026-12-22T14:40:17.0217413Z Hosted Compute Agent
+Publish release	Set up job	2026-12-22T14:40:17.0218025Z Version: 20261207.648
+Publish release	Set up job	2026-12-22T14:40:17.0218886Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Publish release	Set up job	2026-12-22T14:40:17.0219704Z Build Date: 2026-12-07T12:11:09Z
+Publish release	Set up job	2026-12-22T14:40:17.0220468Z Worker ID: {951b6422-6214-4d79-b3c6-67af99d32978}
+Publish release	Set up job	2026-12-22T14:40:17.0221223Z Region: northcentralus
+Publish release	Set up job	2026-12-22T14:40:17.0221847Z Cloud: Azure
+Publish release	Set up job	2026-12-22T14:40:17.0222528Z ##[endgroup]
+Publish release	Set up job	2026-12-22T14:40:17.0224066Z ##[group]Operating System
+Publish release	Set up job	2026-12-22T14:40:17.0224791Z Ubuntu
+Publish release	Set up job	2026-12-22T14:40:17.0225369Z 26.04.1
+Publish release	Set up job	2026-12-22T14:40:17.0226067Z LTS
+Publish release	Set up job	2026-12-22T14:40:17.0226752Z ##[endgroup]
+Publish release	Set up job	2026-12-22T14:40:17.0227344Z ##[group]Runner Image
+Publish release	Set up job	2026-12-22T14:40:17.0228051Z Image: ubuntu-26.04
+Publish release	Set up job	2026-12-22T14:40:17.0228666Z Version: 20261214.36.1
+Publish release	Set up job	2026-12-22T14:40:17.0229791Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Publish release	Set up job	2026-12-22T14:40:17.0231719Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+Publish release	Set up job	2026-12-22T14:40:17.0232762Z ##[endgroup]
+Publish release	Set up job	2026-12-22T14:40:17.0233951Z ##[group]GITHUB_TOKEN Permissions
+Publish release	Set up job	2026-12-22T14:40:17.0237079Z Contents: write
+Publish release	Set up job	2026-12-22T14:40:17.0237782Z Metadata: read
+Publish release	Set up job	2026-12-22T14:40:17.0238429Z ##[endgroup]
+Publish release	Set up job	2026-12-22T14:40:17.0241311Z Secret source: Actions
+Publish release	Set up job	2026-12-22T14:40:17.0242394Z Cache mode: write
+Publish release	Set up job	2026-12-22T14:40:17.0243626Z Prepare workflow directory
+Publish release	Set up job	2026-12-22T14:40:17.0631392Z Prepare all required actions
+Publish release	Set up job	2026-12-22T14:40:17.0711621Z Getting action download info
+Publish release	Set up job	2026-12-22T14:40:17.4043219Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+Publish release	Set up job	2026-12-22T14:40:17.8478110Z Complete job name: Publish release
+Publish release	Run actions/download-artifact@v4	﻿2026-12-22T14:40:17.9496731Z ##[group]Run actions/download-artifact@v4
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9497782Z with:
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9498263Z   pattern: package-*
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9498795Z   path: packages
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9499261Z   merge-multiple: true
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9499795Z   repository: BOBUS2317/Lab5_cpp
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9500340Z   run-id: 51084849736
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:17.9500973Z ##[endgroup]
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.1573644Z (node:2304) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.1575361Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.3270976Z Found 4 artifact(s)
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.3272766Z Filtering artifacts by pattern 'package-*'
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.3292499Z Preparing to download the following artifacts:
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.3294554Z - package-windows-latest (ID: 17557474750, Size: 12578, Expected Digest: sha256:bd27a9957e5f0886c0bbf13561dd73a3761a8ee0b014b96a96f12131717bae8c)
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.3297901Z - package-ubuntu-latest (ID: 17557337551, Size: 9874, Expected Digest: sha256:db67a3dead3c17e6910fb98b098f699c24914e28794ffb90aec17bde217521ff)
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.5474401Z Redirecting to blob download url: https://productionresultssa5.blob.core.windows.net/actions-results/965b3da9-9069-8a94-aab6-5732f5128b06/workflow-job-run-c242513e-31ec-59c3-844e-7d8995cb1770/artifacts/102797bba9464fde048b8618a2a235ac7e75fd88fec2cc8bd4c20ba7d3561ff4.zip
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.5480785Z Starting download of artifact to: /home/runner/work/Lab5_cpp/Lab5_cpp/packages
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.5998415Z Redirecting to blob download url: https://productionresultssa5.blob.core.windows.net/actions-results/965b3da9-9069-8a94-aab6-5732f5128b06/workflow-job-run-58b6645c-dc1d-59ad-ae5a-150ae846c2a1/artifacts/2e14447fdb4c46399a104557a7faec24d982228abacfb8836b19158e18532d99.zip
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.6006407Z Starting download of artifact to: /home/runner/work/Lab5_cpp/Lab5_cpp/packages
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.6639632Z (node:2304) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.6672850Z SHA256 digest of downloaded artifact is bd27a9957e5f0886c0bbf13561dd73a3761a8ee0b014b96a96f12131717bae8c
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.6675534Z Artifact download completed successfully.
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.7202834Z SHA256 digest of downloaded artifact is db67a3dead3c17e6910fb98b098f699c24914e28794ffb90aec17bde217521ff
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.7203835Z Artifact download completed successfully.
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.7204280Z Total of 2 artifact(s) downloaded
+Publish release	Run actions/download-artifact@v4	2026-12-22T14:40:18.7209686Z Download artifact has finished successfully
+Publish release	Create GitHub release	﻿2026-12-22T14:40:18.7460745Z ##[group]Run gh release create "$RELEASE_TAG" packages/*.zip --verify-tag --title "Lab 5 $RELEASE_TAG" --generate-notes
+Publish release	Create GitHub release	2026-12-22T14:40:18.7462030Z ^[[36;1mgh release create "$RELEASE_TAG" packages/*.zip --verify-tag --title "Lab 5 $RELEASE_TAG" --generate-notes^[[0m
+Publish release	Create GitHub release	2026-12-22T14:40:18.7511746Z shell: /usr/bin/bash -e {0}
+Publish release	Create GitHub release	2026-12-22T14:40:18.7512390Z env:
+Publish release	Create GitHub release	2026-12-22T14:40:18.7515580Z   GH_TOKEN: ***
+Publish release	Create GitHub release	2026-12-22T14:40:18.7516283Z   GH_REPO: BOBUS2317/Lab5_cpp
+Publish release	Create GitHub release	2026-12-22T14:40:18.7516775Z   RELEASE_TAG: v1.0.0
+Publish release	Create GitHub release	2026-12-22T14:40:18.7517228Z ##[endgroup]
+Publish release	Create GitHub release	2026-12-22T14:40:21.6417827Z https://github.com/BOBUS2317/Lab5_cpp/releases/tag/v1.0.0
+Publish release	Complete job	﻿2026-12-22T14:40:21.6544613Z Cleaning up orphan processes
+Publish release	Complete job	2026-12-22T14:40:21.6979986Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

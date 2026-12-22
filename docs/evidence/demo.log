@@ -1,0 +1,16 @@
+=== Unique ownership ===
+Resource(10) created
+Source empty: true; value: 10
+Resource(20) created
+Resource(10) destroyed
+Resource(20) destroyed
+=== Shared ownership ===
+Resource(30) created
+Owners after copy and move: 2
+Owners after reset: 1
+Resource(30) destroyed
+=== Exception and custom deleter ===
+Resource(40) created
+Custom deleter
+Resource(40) destroyed
+Caught: demonstration exception

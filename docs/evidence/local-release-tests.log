@@ -1,0 +1,61 @@
+Start testing: Dec 22 21:37 +07
+----------------------------------------------------------
+1/2 Testing: smart_ptr_tests
+1/2 Test: smart_ptr_tests
+Command: "/home/bobus/Repos/Labs_cpp/Lab5_cpp/build/smart_ptr_tests"
+Directory: /home/bobus/Repos/Labs_cpp/Lab5_cpp/build
+"smart_ptr_tests" start time: Dec 22 21:37 +07
+Output:
+----------------------------------------------------------
+[PASS] unique_empty
+[PASS] unique_access
+[PASS] unique_move_construct
+[PASS] unique_move_assign
+[PASS] unique_move_empty_and_self
+[PASS] unique_release
+[PASS] unique_reset
+[PASS] unique_swap
+[PASS] unique_custom_delete
+[PASS] unique_deleter_move
+[PASS] unique_deleter_swap
+[PASS] unique_function_delete
+[PASS] unique_file_delete
+[PASS] unique_exception
+[PASS] shared_empty
+[PASS] shared_access
+[PASS] shared_copy_and_last_owner
+[PASS] shared_copy_assign_replaces
+[PASS] shared_move_construct
+[PASS] shared_move_assign_replaces
+[PASS] shared_assign_same_group
+[PASS] shared_self_assignment
+[PASS] shared_assign_empty
+[PASS] shared_reset
+[PASS] shared_swap
+[PASS] shared_exception
+26 tests, 0 failures
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"smart_ptr_tests" end time: Dec 22 21:37 +07
+"smart_ptr_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: allocation_failure_test
+2/2 Test: allocation_failure_test
+Command: "/home/bobus/Repos/Labs_cpp/Lab5_cpp/build/allocation_failure_test"
+Directory: /home/bobus/Repos/Labs_cpp/Lab5_cpp/build
+"allocation_failure_test" start time: Dec 22 21:37 +07
+Output:
+----------------------------------------------------------
+[PASS] control block allocation failure: resource deleted exactly once
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"allocation_failure_test" end time: Dec 22 21:37 +07
+"allocation_failure_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 21:37 +07
