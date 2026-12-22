@@ -29,6 +29,13 @@ include(CTest)
 if(BUILD_TESTING)
     lab5_executable(smart_ptr_tests tests/smart_ptr_tests.cpp)
     lab5_executable(allocation_failure_test tests/allocation_failure_test.cpp)
+    # A new-expression may legally elide calls to a replaceable operator new.
+    # Keep allocation fault injection observable in this isolated test only.
+    if(MSVC)
+        target_compile_options(allocation_failure_test PRIVATE /Od)
+    else()
+        target_compile_options(allocation_failure_test PRIVATE -O0)
+    endif()
     add_test(NAME smart_ptr_tests COMMAND smart_ptr_tests)
     add_test(NAME allocation_failure_test COMMAND allocation_failure_test)
 endif()

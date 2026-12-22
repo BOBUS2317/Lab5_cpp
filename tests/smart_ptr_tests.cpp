@@ -168,11 +168,18 @@ void unique_file_delete() {
         void operator()(std::FILE* file) const noexcept { ++*calls; std::fclose(file); }
     };
     {
-        UniquePtr<std::FILE, CloseFile> file(std::tmpfile(), {&calls});
+        std::FILE* raw = nullptr;
+#ifdef _MSC_VER
+        CHECK(fopen_s(&raw, "lab5-file-test.tmp", "w+b") == 0);
+#else
+        raw = std::fopen("lab5-file-test.tmp", "w+b");
+#endif
+        UniquePtr<std::FILE, CloseFile> file(raw, {&calls});
         CHECK(file);
         CHECK(std::fputs("RAII", file.get()) >= 0);
     }
     CHECK(calls == 1);
+    CHECK(std::remove("lab5-file-test.tmp") == 0);
 }
 void unique_exception() {
     int destroyed = 0, calls = 0;
