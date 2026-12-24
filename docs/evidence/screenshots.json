@@ -1,0 +1,28 @@
+{
+  "ci-success.jpg": {
+    "source": "https://github.com/BOBUS2317/Lab5_cpp/actions/runs/51084849736",
+    "crop": [
+      370,
+      210,
+      710,
+      440
+    ],
+    "original_size": [
+      1689,
+      874
+    ]
+  },
+  "release.jpg": {
+    "source": "https://github.com/BOBUS2317/Lab5_cpp/releases/tag/v1.0.0",
+    "crop": [
+      250,
+      200,
+      665,
+      500
+    ],
+    "original_size": [
+      1688,
+      821
+    ]
+  }
+}

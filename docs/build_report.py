@@ -64,12 +64,27 @@ def paragraph(text, source=41):
 
 relations = ET.fromstring(parts['word/_rels/document.xml.rels'])
 PR = 'http://schemas.openxmlformats.org/package/2006/relationships'
+screenshots = json.loads((ROOT / 'docs/evidence/screenshots.json').read_text())
 def picture(filename, caption, index):
     item = deepcopy(templates[57])
     image_path = ROOT / 'docs/evidence' / filename
     width = int(item.find('.//wp:extent', NS).get('cx'))
     with Image.open(image_path) as image:
-        height = round(width * image.height / image.width)
+        left, top, crop_width, crop_height = screenshots[filename]['crop']
+        assert 0 <= left < left + crop_width <= image.width
+        assert 0 <= top < top + crop_height <= image.height
+        height = round(width * crop_height / crop_width)
+        # Native Word cropping: retain the original screenshot bytes without
+        # resampling, recompression or painting over any page content.
+        fill = item.find('.//pic:blipFill', NS)
+        crop = ET.Element('{' + NS['a'] + '}srcRect')
+        for key, value in {
+            'l': left / image.width, 't': top / image.height,
+            'r': (image.width - left - crop_width) / image.width,
+            'b': (image.height - top - crop_height) / image.height,
+        }.items():
+            crop.set(key, str(round(value * 100000)))
+        fill.insert(1, crop)
     for node in item.findall('.//wp:extent', NS) + item.findall('.//a:xfrm/a:ext', NS):
         node.set('cx', str(width))
         node.set('cy', str(height))
@@ -127,6 +142,8 @@ update = settings.find(q('updateFields'))
 if update is None:
     update = ET.SubElement(settings, q('updateFields'))
 update.set(q('val'), 'true')
+if settings.find(q('doNotAutoCompressPictures')) is None:
+    ET.SubElement(settings, q('doNotAutoCompressPictures'))
 parts['word/settings.xml'] = xml(settings)
 core = ET.fromstring(parts['docProps/core.xml'])
 core.find('{http://purl.org/dc/elements/1.1/}title').text = 'Лабораторная работа № 5. Управление ресурсами и Smart Pointers'
