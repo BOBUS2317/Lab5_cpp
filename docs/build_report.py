@@ -116,16 +116,15 @@ picture('release.jpg', 'Рисунок 2 - Релиз проекта для Linu
 paragraph('Выводы', 71)
 for text in content['conclusion']:
     paragraph(text)
-paragraph('Приложение 1 - Код программы', 74)
-sources = ['include/unique_ptr.hpp', 'include/shared_ptr.hpp', 'src/main.cpp',
-           'tests/smart_ptr_tests.cpp', 'tests/allocation_failure_test.cpp',
-           'CMakeLists.txt', '.github/workflows/ci.yml']
-for index, filename in enumerate(sources, 1):
-    for line_index, line in enumerate((ROOT / filename).read_text().splitlines()):
-        item = paragraph(line, 75)
-        if index > 1 and line_index == 0:
-            item.find(q('pPr')).insert(1, ET.Element(q('pageBreakBefore')))
-    paragraph(f'Листинг {index} - {filename}', 58)
+paragraph('Приложение 1 - Ссылка на репозиторий', 74)
+repository_url = 'https://github.com/BOBUS2317/Lab5_cpp'
+item = paragraph(repository_url)
+run = item.find(q('r'))
+item.remove(run)
+link = ET.SubElement(item, q('hyperlink'), {'{' + R + '}id': 'rIdLab5Repository'})
+link.append(run)
+ET.SubElement(relations, '{' + PR + '}Relationship', Id='rIdLab5Repository',
+              Type=R + '/hyperlink', Target=repository_url, TargetMode='External')
 body.append(section)
 
 def xml(element):
