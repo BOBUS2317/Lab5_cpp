@@ -42,7 +42,6 @@ endif()
 
 install(TARGETS lab5_demo RUNTIME DESTINATION bin)
 install(FILES include/unique_ptr.hpp include/shared_ptr.hpp DESTINATION include)
-install(FILES README.md DESTINATION .)
 set(CPACK_PACKAGE_NAME "Lab5SmartPointers")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 set(CPACK_GENERATOR "ZIP")
